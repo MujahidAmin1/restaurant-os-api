@@ -1,0 +1,66 @@
+// Prisma schema for RestaurantOS API.
+// Docs: https://pris.ly/d/prisma-schema
+//
+// Add your models below, then run:
+//   npm run prisma:migrate -- --name <migration-name>
+//   npm run prisma:generate
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "cjs"
+  importFileExtension = ""
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  CASHIER
+  KITCHENSTAFF
+  OWNER
+}
+
+enum PaymentMode {
+  CASH
+  TRANSFER
+  POS
+}
+
+enum PaymentStatus {
+  PENDING
+  INPROGRESS
+  PAID
+}
+
+model User {
+  id           String   @id() @default(uuid())
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(CASHIER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Menu {
+  id          String   @id() @default(uuid())
+  foodName    String
+  description String?
+  imageUrl    String
+  prepTime    Float
+  price       Decimal
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Order {
+  id             String   @id() @default(uuid())
+  menuId         String
+  customerSeatNo Int
+  customerName   String?
+  cost           Decimal
+  paymentMethod  PaymentMode @default(CASH)
+  paymentStatus PaymentStatus @default(PENDING)
+  orderedAt      DateTime @default(now())
+}
