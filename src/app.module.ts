@@ -5,6 +5,8 @@ import { ConfigModule } from '@nestjs/config';
 import { z } from 'zod';
 import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
+import { KitchenModule } from './kitchen/kitchen.module';
+import { OrderModule } from './order/order.module';
 
 const envSchema = z.object({
   NODE_ENV: z
@@ -23,6 +25,8 @@ const envSchema = z.object({
     }),
     PrismaModule,
     AuthModule,
+    KitchenModule,
+    OrderModule,
   ],
   controllers: [AppController],
   providers: [AppService],

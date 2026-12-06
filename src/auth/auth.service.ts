@@ -46,7 +46,7 @@ export class AuthService {
     return this.issueToken(user);
   }
 
-  private issueToken(user: { id: number; email: string; role: string }) {
+  private issueToken(user: { id: string; email: string; role: string }) {
     const payload: JwtPayload = {
       sub: user.id,
       email: user.email,
